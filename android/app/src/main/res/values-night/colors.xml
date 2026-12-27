@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色模式：底色 rgb(15,20,29)，系统栏图标改浅色 -->
+    <color name="app_bg">#0F141D</color>
+</resources>

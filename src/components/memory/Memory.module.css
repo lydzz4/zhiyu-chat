@@ -1,0 +1,277 @@
+/* 记忆管理弹窗：与设置弹窗同宽度的桌面居中卡片，移动端底部弹层由 Modal 自身处理 */
+
+.dialog {
+  width: 560px;
+  height: 620px;
+  max-height: calc(100vh - 32px);
+  padding: 19px 24px 22px;
+  /* 必须自己是 flex 列：里面的 .list / .profileBox 靠 flex:1 + min-height:0 才能滚动，
+     否则它们会被内容撞开到内容高度（67 条时 17,000px），弹窗裁掉且没有滚动条。 */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dialog > .tabs,
+.dialog > .description {
+  flex-shrink: 0;
+}
+
+/* Modal 的内容层默认是 display:block，会把 .list 的 flex:1 架空成内容高度（67 条≈17,000px），
+   弹窗一裁就没有滚动条。这一层必须是「可收缩的 flex 列」，列表才滚得动。 */
+.dialogMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 0;
+  min-height: 0;
+}
+
+.description {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+
+.tab {
+  padding: 5px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+
+.tabActive {
+  border-color: transparent;
+  background: var(--dsw-alias-brand-primary);
+  color: #fff;
+}
+
+.profileBox {
+  flex: 1 0 0;
+  min-height: 0;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 14px;
+  overflow-y: auto;
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.profileEmpty {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.evidence {
+  color: var(--dsw-alias-label-caption);
+  font-size: 12px;
+  line-height: 18px;
+  word-break: break-word;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.search {
+  flex: 1 0 140px;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 18px;
+  outline: none;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  caret-color: var(--dsw-alias-brand-text);
+
+  &:focus {
+    border-color: var(--dsw-alias-brand-primary);
+  }
+
+  &::placeholder {
+    color: var(--dsw-alias-label-caption);
+  }
+}
+
+.hint {
+  margin-top: 8px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 0;
+  min-height: 0;
+  margin-top: 4px;
+  padding-right: 4px;
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 6px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 14px;
+}
+
+.itemText {
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  padding: 1px 8px;
+  border-radius: 9px;
+  background: var(--dsw-specific-selector);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badgeManual {
+  border: 1px solid var(--dsw-alias-border-l2);
+  background: transparent;
+}
+
+.date {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.itemActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 14px;
+  outline: none;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  line-height: 22px;
+  resize: vertical;
+  caret-color: var(--dsw-alias-brand-text);
+
+  &:focus {
+    border-color: var(--dsw-alias-brand-primary);
+  }
+
+  &::placeholder {
+    color: var(--dsw-alias-label-caption);
+  }
+}
+
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.empty {
+  margin-top: 20px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 12px;
+  box-shadow: inset 0 1px 0 0 var(--dsw-alias-border-l2-darkmode-thin);
+}
+
+.clearActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.clearConfirm {
+  width: 420px;
+  padding: 19px 24px 22px;
+}
+
+@media not all and (min-width: 768px) {
+  .dialog {
+    width: 100%;
+    max-width: none;
+    height: calc(100% - 64px);
+    max-height: 800px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    flex: 1 0 100%;
+  }
+
+  .clearConfirm {
+    width: calc(100% - 32px);
+  }
+}

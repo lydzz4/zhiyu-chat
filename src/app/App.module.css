@@ -1,0 +1,309 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--dsw-alias-bg-base);
+  /* 建立层叠上下文：背景层（z-index -1）夹在底色与内容之间 */
+  isolation: isolate;
+}
+
+/* 全局背景层：按设置的背景风格渲染光晕或壁纸，位于底色之上、全部内容之下 */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.backdrop::before,
+.backdrop::after,
+.backdrop .blob {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  /* 柔边由 radial-gradient 自带，不加 blur 滤镜——整页大元素 + 80px 模糊的 GPU 开销太高 */
+  animation: backdrop-drift 30s var(--ds-ease-in-out) infinite alternate;
+}
+
+.backdrop::before {
+  width: 52%;
+  aspect-ratio: 1;
+  top: -12%;
+  left: -4%;
+  animation: backdrop-drift 30s var(--ds-ease-in-out) infinite alternate;
+}
+
+.backdrop::after {
+  width: 46%;
+  aspect-ratio: 1;
+  right: -6%;
+  bottom: -10%;
+  animation: backdrop-drift 34s var(--ds-ease-in-out) -12s infinite alternate-reverse;
+}
+
+.backdrop .blob {
+  width: 40%;
+  aspect-ratio: 1;
+  left: 16%;
+  bottom: -16%;
+  animation: backdrop-drift 38s var(--ds-ease-in-out) -22s infinite alternate;
+}
+
+.backdrop .blob2 {
+  width: 26%;
+  aspect-ratio: 1;
+  left: 46%;
+  top: 18%;
+  background: radial-gradient(circle, var(--dsw-glow-violet), transparent 70%);
+  animation: backdrop-drift 26s var(--ds-ease-in-out) -8s infinite alternate-reverse;
+}
+
+/* 灯下光晕：壁纸之上、遮罩之下再叠一层中央柔光，让品牌区文字在任意壁纸上都可读 */
+.backdrop .veil {
+  position: absolute;
+  inset: 0;
+  background: var(--dsw-backdrop-veil);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.backdrop[data-bg='custom'] .veil {
+  opacity: 1;
+}
+
+/* 点阵纹理：给浅色主题一点科技感，深色下是暗色星点 */
+.backdrop .dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dsw-dot-color) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.backdrop[data-bg='custom'] .dots {
+  display: none;
+}
+
+/* 极光：蓝 + 紫 + 绿（默认），全页铺一层品牌色底渐变 */
+.backdrop[data-bg='aurora'] {
+  background-image: linear-gradient(
+    150deg,
+    var(--dsw-tint-blue),
+    var(--dsw-tint-violet) 45%,
+    var(--dsw-tint-green) 100%
+  );
+}
+
+.backdrop[data-bg='aurora']::before {
+  background: radial-gradient(circle, var(--dsw-glow-blue), transparent 70%);
+}
+
+.backdrop[data-bg='aurora']::after {
+  background: radial-gradient(circle, var(--dsw-glow-violet), transparent 70%);
+}
+
+.backdrop[data-bg='aurora'] .blob {
+  background: radial-gradient(circle, var(--dsw-glow-green), transparent 70%);
+}
+
+/* 星夜：紫在右上铺开，蓝在左下，青色点缀中央 */
+.backdrop[data-bg='night'] {
+  background-image: linear-gradient(
+    160deg,
+    var(--dsw-tint-violet),
+    var(--dsw-tint-blue) 55%,
+    var(--dsw-tint-cyan) 100%
+  );
+}
+
+.backdrop[data-bg='night']::before {
+  left: auto;
+  right: -10%;
+  top: -16%;
+  width: 54%;
+  background: radial-gradient(circle, var(--dsw-glow-violet), transparent 70%);
+}
+
+.backdrop[data-bg='night']::after {
+  right: auto;
+  left: -6%;
+  bottom: -14%;
+  background: radial-gradient(circle, var(--dsw-glow-blue), transparent 70%);
+}
+
+.backdrop[data-bg='night'] .blob {
+  left: 42%;
+  bottom: auto;
+  top: 28%;
+  width: 24%;
+  background: radial-gradient(circle, var(--dsw-glow-cyan), transparent 70%);
+}
+
+/* 暖阳：琥珀 + 紫 + 蓝的小暖点 */
+.backdrop[data-bg='sunset'] {
+  background-image: linear-gradient(
+    150deg,
+    var(--dsw-tint-amber),
+    var(--dsw-tint-violet) 55%,
+    var(--dsw-tint-blue) 100%
+  );
+}
+
+.backdrop[data-bg='sunset']::before {
+  background: radial-gradient(circle, var(--dsw-glow-amber), transparent 70%);
+}
+
+.backdrop[data-bg='sunset']::after {
+  background: radial-gradient(circle, var(--dsw-glow-violet), transparent 70%);
+}
+
+.backdrop[data-bg='sunset'] .blob {
+  left: auto;
+  right: 8%;
+  bottom: auto;
+  top: 12%;
+  width: 22%;
+  background: radial-gradient(circle, var(--dsw-glow-blue), transparent 70%);
+}
+
+/* 森青：绿 + 青 + 一点蓝 */
+.backdrop[data-bg='forest'] {
+  background-image: linear-gradient(
+    150deg,
+    var(--dsw-tint-green),
+    var(--dsw-tint-cyan) 55%,
+    var(--dsw-tint-blue) 100%
+  );
+}
+
+.backdrop[data-bg='forest']::before {
+  background: radial-gradient(circle, var(--dsw-glow-green), transparent 70%);
+}
+
+.backdrop[data-bg='forest']::after {
+  right: -4%;
+  bottom: -8%;
+  background: radial-gradient(circle, var(--dsw-glow-cyan), transparent 70%);
+}
+
+.backdrop[data-bg='forest'] .blob {
+  left: auto;
+  right: 10%;
+  bottom: auto;
+  top: 10%;
+  width: 24%;
+  background: radial-gradient(circle, var(--dsw-glow-blue), transparent 70%);
+}
+
+/* 素净：无光晕、无底色 */
+.backdrop[data-bg='plain'] {
+  background-image: none;
+}
+
+.backdrop[data-bg='plain']::before,
+.backdrop[data-bg='plain']::after,
+.backdrop[data-bg='plain'] .blob {
+  display: none;
+}
+
+/* 自定义壁纸：全幅柔和雾化遮罩压住亮度（双主题令牌），保证正文可读 */
+.backdrop[data-bg='custom']::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  filter: none;
+  animation: none;
+  background: var(--dsw-backdrop-overlay);
+}
+
+/* 自定义壁纸：隐藏光晕与点阵，主体位置由内联样式按图适配 */
+.backdrop[data-bg='custom']::after,
+.backdrop[data-bg='custom'] .blob,
+.backdrop[data-bg='custom'] .blob2 {
+  display: none;
+}
+
+@keyframes backdrop-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(3vw, 2vh) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop::before,
+  .backdrop::after,
+  .backdrop .blob,
+  .backdrop .blob2 {
+    animation: none;
+  }
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.saveError {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--dsw-alias-label-primary);
+  background-color: var(--dsw-alias-bg-base);
+  font-size: 14px;
+}
+
+.loadingView {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.loadingState {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media not all and (min-width: 768px) {
+  .frame {
+    position: fixed;
+    top: var(--app-viewport-top, 0px);
+    bottom: auto;
+    height: var(--app-viewport-height, 100dvh);
+  }
+
+  @supports not (height: 100dvh) {
+    .frame {
+      --app-viewport-height: 100vh;
+    }
+  }
+}

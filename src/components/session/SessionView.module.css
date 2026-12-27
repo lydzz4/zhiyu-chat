@@ -1,0 +1,76 @@
+.view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 60px;
+  padding: 12px 18px 0;
+  box-sizing: border-box;
+  /* 透明：让全局背景透出来；消息列表在独立滚动区，不会滚到标题后面 */
+}
+
+.title {
+  max-width: 480px;
+  padding: 8px 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 100px;
+  /* 与快捷入口同一语言的淡玻璃底：标题在任意壁纸上都可读 */
+  background: var(--dsw-surface-pill);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font: var(--dsw-font-s-strong-14);
+  color: var(--dsw-alias-label-primary);
+}
+
+.withCollapsedSider {
+  margin-left: 113px;
+}
+
+.inputContainer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(var(--message-list-max-width) - 64px);
+  max-width: calc(100% - 32px);
+  margin: auto auto 0;
+  /* 滚动消息会从输入条底下穿过：玻璃色渐变遮住，同时让背景透出来 */
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 24%,
+    var(--dsw-glass-strong) 30%,
+    var(--dsw-glass-strong) 100%
+  );
+}
+
+.caveat {
+  width: 100%;
+  padding: 6px 0;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  color: var(--dsw-alias-label-secondary);
+  user-select: none;
+}
+
+@media not all and (min-width: 768px) {
+  .inputContainer {
+    position: relative;
+    bottom: auto;
+    flex-shrink: 0;
+    margin: 0 auto;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}

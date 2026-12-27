@@ -1,0 +1,21 @@
+{
+  "name": "@capacitor/keyboard",
+  "version": "7.0.6",
+  "license": "MIT",
+  "author": "Ionic <hi@ionicframework.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ionic-team/capacitor-plugins.git"
+  },
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "peerDependencies": {
+    "@capacitor/core": ">=7.0.0"
+  },
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  }
+}

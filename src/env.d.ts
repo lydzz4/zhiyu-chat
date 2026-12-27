@@ -1,0 +1,26 @@
+declare module '*.module.css' {
+  const classes: Record<string, string>
+  export default classes
+}
+
+declare module '*.css' {}
+
+/** 公开 API 的地址，见 rspack.config.ts 的 createConfig */
+declare const __API_ORIGIN__: string
+
+/** Prism 语言包通过副作用注册到全局 Prism */
+declare module 'prismjs/components/*' {}
+
+/** 图片资源导入（如内置壁纸） */
+declare module '*.jpg' {
+  const src: string
+  export default src
+}
+
+declare module '*.png' {
+  const src: string
+  export default src
+}
+
+/** KaTeX 化学公式扩展通过副作用注册到 KaTeX */
+declare module 'katex/contrib/mhchem' {}

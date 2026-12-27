@@ -1,0 +1,195 @@
+.container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.welcome {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--message-list-max-width);
+  margin: auto;
+  padding: 0 32px 64px;
+}
+
+.greetingBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 21px;
+  text-align: center;
+}
+
+.hello {
+  margin-bottom: 8px;
+  /* 问候语靠字号与位置弱化，不靠低对比：在亮色壁纸上也要读得清 */
+  color: var(--dsw-alias-label-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  animation: welcome-fade-up 0.5s var(--ds-ease-in-out) both;
+}
+
+/* 欢迎词：主界面的视觉中心（随机句池），静态品牌渐变 */
+.greeting {
+  font-size: clamp(24px, 3.2vw, 36px);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: transparent;
+  background: var(--dsw-brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: welcome-fade-up 0.5s var(--ds-ease-in-out) 0.06s both;
+}
+
+/* 品牌 footer：标语与介绍收在页面下方，安静、不抢欢迎词 */
+/* 输入框外层：桌面端要撑满内容列（否则会按内容收缩成手机那种窄条） */
+.inputArea {
+  width: 100%;
+}
+
+.brandFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* 分隔线中央一粒灯火：整页唯一的暖色点缀 */
+.brandDivider {
+  position: relative;
+  width: min(240px, 60%);
+  height: 1px;
+  margin-bottom: 12px;
+  background: var(--dsw-alias-border-l2);
+  animation: welcome-fade-up 0.5s var(--ds-ease-in-out) 0.22s both;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--dsw-lamp-gradient);
+    box-shadow: 0 0 7px var(--dsw-lamp-glow);
+    transform: translate(-50%, -50%);
+  }
+}
+
+.brandTagline {
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  animation: welcome-fade-up 0.5s var(--ds-ease-in-out) 0.28s both;
+}
+
+.brandIntro {
+  max-width: 480px;
+  margin-top: 6px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12.5px;
+  line-height: 21px;
+  letter-spacing: 0.01em;
+  animation: welcome-fade-up 0.5s var(--ds-ease-in-out) 0.34s both;
+}
+
+@keyframes welcome-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hello,
+  .greeting,
+  .brandDivider,
+  .brandTagline,
+  .brandIntro {
+    animation: none;
+  }
+}
+
+@media (max-width: 439px) {
+  .greeting {
+    font-size: 21px;
+    line-height: 30px;
+  }
+
+  .brandIntro {
+    font-size: 12px;
+    line-height: 20px;
+  }
+}
+
+@media not all and (min-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  /* 手机：欢迎内容整体居中，输入框单独贴到屏幕最底部 */
+  .welcome {
+    flex: 1;
+    min-height: 0;
+    justify-content: flex-start;
+    max-width: none;
+    margin: 0;
+    padding: 0 16px;
+  }
+
+  .greetingBlock {
+    flex-shrink: 0;
+    order: 1;
+    margin: auto 0 0;
+    padding-top: 8px;
+    text-align: center;
+  }
+
+  .brandFooter {
+    order: 2;
+    margin-top: 18px;
+  }
+
+  /* 小屏不放长介绍：会被底部提示压住，也没有可读性 */
+  .brandIntro {
+    display: none;
+  }
+
+  .inputArea {
+    order: 4;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .caveat {
+    order: 5;
+    flex-shrink: 0;
+    width: 100%;
+    padding: 8px 0 max(14px, env(safe-area-inset-bottom));
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    /* 壁纸底色偏亮，底部提示用二级色才读得清 */
+    color: var(--dsw-alias-label-secondary);
+    user-select: none;
+  }
+}

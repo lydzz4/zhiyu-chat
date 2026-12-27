@@ -1,0 +1,39 @@
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: calc(56px + env(safe-area-inset-top));
+  padding: calc(6px + env(safe-area-inset-top)) 10px 6px 8px;
+  gap: 4px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--dsw-font-s-strong-14);
+  color: var(--dsw-alias-label-primary);
+}
+
+/*
+ * 菜单键：壁纸再亮也要看得见，所以给它一层玻璃底。
+ * 双层类名是为了压过 IconButton 自带的透明底（同优先级时靠顺序，不可靠）。
+ */
+.menu.menu {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--dsw-border-pill);
+  border-radius: 15px;
+  background-color: var(--dsw-surface-pill);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  box-shadow: 0 1px 3px rgba(31, 42, 55, 0.06);
+}
+
+.menu.menu:active {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}

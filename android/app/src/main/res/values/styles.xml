@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/ic_launcher_background</item>
+        <item name="colorPrimaryDark">@color/ic_launcher_background</item>
+        <item name="android:windowBackground">@color/app_bg</item>
+    </style>
+
+    <!--
+        窗口背景与系统栏都取 App 自己的底色（浅色 #F7F4EE / 深色见 values-night）：
+        原来没设 windowBackground，默认是纯白，和暖白底色对不上，看起来就是一圈白边。
+        windowLightStatusBar / windowLightNavigationBar 控制图标深浅，深色模式在 values-night 里覆盖。
+    -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:statusBarColor">@color/app_bg</item>
+        <item name="android:navigationBarColor">@color/app_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+
+    <!--
+        启动主题（AndroidManifest 里 Activity 用的就是这个）。
+        0.9.10 及以前只有 android:background=@drawable/splash（深蓝底图）、没有 postSplashScreenTheme，
+        Activity 起来后主题永远停在启动主题上 → 窗口底色一直是深蓝，露出上下两条蓝边，
+        AppTheme.NoActionBar 里设的 statusBarColor / navigationBarColor 全是死代码。
+        现在：① 明确写 postSplashScreenTheme 让主题在启动图结束后切回正式主题；
+              ② 启动瞬间的底色也改成 App 自己的底色（浅 #F7F4EE / 深 #0F141D），万一切换失败也不会出现蓝边；
+              ③ 图标由系统启动屏画，不再用整张深蓝底图。
+    -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="windowSplashScreenBackground">@color/app_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/island</item>
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:statusBarColor">@color/app_bg</item>
+        <item name="android:navigationBarColor">@color/app_bg</item>
+    </style>
+</resources>
